@@ -20,8 +20,8 @@ export class App {
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
-    // `index.html` already fires the first PageView, so the initial navigation is skipped
-    // to avoid counting it twice. Every later route change is a new page view.
+    // `MetaPixelService` sends the first PageView when it loads the pixel, so the initial
+    // navigation is skipped to avoid counting it twice. Every later route change is a new page view.
     let isInitialNavigation = true;
 
     this.router.events
