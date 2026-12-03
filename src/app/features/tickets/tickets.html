@@ -9,19 +9,29 @@
 
     <div class="mt-[2rem] flex flex-col gap-[2rem]">
       <div [class]="ticketPhaseContainerClass">
-        <app-ticket-phase
+        <img
+          src="assets/img/promo_navidad_2026.jpeg"
+          alt="Promo Navidad 2026"
+          class="h-[16rem] w-[14rem] cursor-pointer border border-black"
+          (click)="onTicketClick()"
+        />
+
+        <!-- NOTE: Once the "promo" is over, lets use this commented phase-->
+
+        <!-- <app-ticket-phase
           [ticketType]="tickets[0]"
           [dateRangeLabel]="tickets[0].dateRangeLabel"
           [imagePath]="tickets[0].imagePath"
           [useDateRangeValidation]="useDateRangeValidation"
           (onClick)="onTicketClick()"
-        />
+        /> -->
+
         <app-ticket-phase
           [ticketType]="tickets[1]"
           [dateRangeLabel]="tickets[1].dateRangeLabel"
           [imagePath]="tickets[1].imagePath"
           [useDateRangeValidation]="useDateRangeValidation"
-          [alwaysShowDetails]="true"
+          [alwaysShowDetails]="false"
           (onClick)="onTicketClick()"
         />
       </div>
