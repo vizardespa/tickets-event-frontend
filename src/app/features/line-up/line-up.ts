@@ -1,4 +1,5 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, OnInit, computed, inject, input } from '@angular/core';
+import { MetaPixelService } from '../../shared/services/meta-pixel/meta-pixel';
 
 export type BandColor = 'white' | 'yellow';
 
@@ -45,7 +46,9 @@ function getBandsLinesWithColor(bands: BandLine[]) {
   templateUrl: './line-up.html',
   styleUrl: './line-up.scss',
 })
-export class LineUp {
+export class LineUp implements OnInit {
+  private readonly metaPixel = inject(MetaPixelService);
+
   /** The lines to render, each with its own number of bands. */
   readonly lines = input<readonly BandLine[]>(getBandsLinesWithColor(DEFAULT_LINES));
 
@@ -61,4 +64,11 @@ export class LineUp {
     }
     return lines.slice(0, Math.max(0, Math.floor(limit)));
   });
+
+  ngOnInit(): void {
+    this.metaPixel.track('ViewContent', {
+      content_name: 'Line Up Tijuana Rockea 2027',
+      content_type: 'product',
+    });
+  }
 }

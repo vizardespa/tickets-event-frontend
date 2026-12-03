@@ -17,14 +17,26 @@
             Conecta tu marca con miles de asistentes y forma parte del regreso del Festival de la
             Frontera.
           </span>
-          <span class="type-body"> mkt@tijuanarockea.com.mx </span>
+          <a
+            class="type-body"
+            href="mailto:mkt@tijuanarockea.com.mx"
+            (click)="onEmailClick('Patrocinios')"
+          >
+            mkt@tijuanarockea.com.mx
+          </a>
         </div>
         <div class="flex flex-col gap-2">
           <span [class]="sectionClass" i18n>Prensa y Medios</span>
           <span class="type-body" i18n>
             Solicita acreditaciones, entrevistas y material oficial.
           </span>
-          <span class="type-body"> contacto@tijuanarockea.com.mx </span>
+          <a
+            class="type-body"
+            href="mailto:contacto@tijuanarockea.com.mx"
+            (click)="onEmailClick('Prensa y Medios')"
+          >
+            contacto@tijuanarockea.com.mx
+          </a>
         </div>
       </div>
       <div class="flex justify-center pt-[4rem] md:justify-end">

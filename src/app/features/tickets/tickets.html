@@ -13,7 +13,7 @@
           src="assets/img/promo_navidad_2026.jpeg"
           alt="Promo Navidad 2026"
           class="h-[16rem] w-[14rem] cursor-pointer border border-black"
-          (click)="onTicketClick()"
+          (click)="onTicketClick(promoPhase)"
         />
 
         <!-- NOTE: Once the "promo" is over, lets use this commented phase-->
@@ -23,7 +23,7 @@
           [dateRangeLabel]="tickets[0].dateRangeLabel"
           [imagePath]="tickets[0].imagePath"
           [useDateRangeValidation]="useDateRangeValidation"
-          (onClick)="onTicketClick()"
+          (onClick)="onTicketClick($event)"
         /> -->
 
         <app-ticket-phase
@@ -32,7 +32,7 @@
           [imagePath]="tickets[1].imagePath"
           [useDateRangeValidation]="useDateRangeValidation"
           [alwaysShowDetails]="false"
-          (onClick)="onTicketClick()"
+          (onClick)="onTicketClick($event)"
         />
       </div>
       <div [class]="ticketPhaseContainerClass">
@@ -41,14 +41,14 @@
           [dateRangeLabel]="tickets[2].dateRangeLabel"
           [imagePath]="tickets[2].imagePath"
           [useDateRangeValidation]="useDateRangeValidation"
-          (onClick)="onTicketClick()"
+          (onClick)="onTicketClick($event)"
         />
         <app-ticket-phase
           [ticketType]="tickets[3]"
           [dateRangeLabel]="tickets[3].dateRangeLabel"
           [imagePath]="tickets[3].imagePath"
           [useDateRangeValidation]="useDateRangeValidation"
-          (onClick)="onTicketClick()"
+          (onClick)="onTicketClick($event)"
         />
       </div>
     </div>

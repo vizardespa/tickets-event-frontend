@@ -13,6 +13,7 @@ import { Ticket } from '../../shared/models/ticket.model';
 import { isTicketTypePurchasable, TicketType } from '../../shared/models/ticket-type.model';
 import { ClipService } from '../../shared/services/clip-service/clip-service';
 import { EventService } from '../../shared/services/event.service';
+import { MetaEventParams, MetaPixelService } from '../../shared/services/meta-pixel/meta-pixel';
 import { TicketTypeService } from '../../shared/services/ticket-type.service';
 import { TicketService } from '../../shared/services/ticket.service';
 
@@ -81,6 +82,7 @@ export class Checkout implements OnInit {
     private readonly eventService: EventService,
     private readonly ticketTypeService: TicketTypeService,
     private readonly ticketService: TicketService,
+    private readonly metaPixel: MetaPixelService,
     private readonly route: ActivatedRoute
   ) {
     // The #checkout container lives inside an @else block, so it only exists after the
@@ -125,12 +127,28 @@ export class Checkout implements OnInit {
           this.contextError.set('This ticket type is not currently available for purchase.');
         }
         this.ticketType.set(ticketType);
+        if (isTicketTypePurchasable(ticketType)) {
+          this.metaPixel.track('InitiateCheckout', this.checkoutParams(ticketType));
+        }
       },
       error: () => {
         this.loadingContext.set(false);
         this.contextError.set('Ticket type not found or backend unavailable.');
       },
     });
+  }
+
+  /** Shared payload for the checkout funnel events, so they all report the same item. */
+  private checkoutParams(ticketType: TicketType): MetaEventParams {
+    return {
+      value: ticketType.price,
+      currency: 'MXN',
+      content_ids: [ticketType.id],
+      content_name: ticketType.name,
+      content_type: 'product',
+      contents: [{ id: ticketType.id, quantity: 1, item_price: ticketType.price }],
+      num_items: 1,
+    };
   }
 
   // 1. Cargar el script del SDK
@@ -194,6 +212,11 @@ export class Checkout implements OnInit {
       preventionData = (await this.card.preventionData()) ?? {};
     } catch (error) {
       console.warn('No se pudieron obtener los datos de prevención de fraude:', error);
+    }
+
+    const ticketType = this.ticketType();
+    if (ticketType) {
+      this.metaPixel.track('AddPaymentInfo', this.checkoutParams(ticketType));
     }
 
     this.sendTokenToBackend(cardToken.id, preventionData);
@@ -307,6 +330,10 @@ export class Checkout implements OnInit {
         next: (ticket) => {
           this.isProcessing = false;
           this.purchasedTicket.set(ticket);
+          const ticketType = this.ticketType();
+          if (ticketType) {
+            this.metaPixel.track('Purchase', this.checkoutParams(ticketType));
+          }
         },
         error: (err) => {
           this.isProcessing = false;
