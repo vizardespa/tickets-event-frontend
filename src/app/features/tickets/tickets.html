@@ -10,10 +10,10 @@
     <div class="mt-[2rem] flex flex-col gap-[2rem]">
       <div [class]="ticketPhaseContainerClass">
         <img
-          src="assets/img/promo_navidad_2026.jpeg"
-          alt="Promo Navidad 2026"
+          src="{{ promoPhase2.imagePath }}"
+          alt="{{ promoPhase2.name }}"
           class="promo-tilt h-[16rem] w-[14rem] cursor-pointer border border-black"
-          (click)="onTicketClick(promoPhase)"
+          (click)="onTicketClick(promoPhase2)"
         />
 
         <!-- NOTE: Once the "promo" is over, lets use this commented phase-->

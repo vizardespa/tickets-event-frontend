@@ -27,6 +27,18 @@ export class Tickets {
     isCurrentPhase: true,
   };
 
+  promoPhase2 = {
+    name: $localize`Promo Navidad 2`,
+    description: $localize`Promo Navidad 2`,
+    price: 499,
+    purchaseStartAt: '2026-12-07T00:00:00Z',
+    purchaseEndAt: '2026-12-20T23:59:59Z',
+    dateRangeLabel: $localize`07 DICIEMBRE AL 20 DICIEMBRE`,
+    imagePath: 'assets/img/promo_navidad_2026_2.jpeg',
+    purchasable: true,
+    isCurrentPhase: true,
+  };
+
   tickets: TicketTypePhase[] = [
     {
       name: $localize`Comunidad`,
